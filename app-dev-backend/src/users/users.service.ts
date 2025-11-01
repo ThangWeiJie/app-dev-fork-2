@@ -1,22 +1,20 @@
-import { Injectable } from '@nestjs/common';
-
-export type User = any;
+import { Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { User } from './schemas/user.schema';
+import { Model } from 'mongoose';
+import { FindUserDTO } from './dto/findUser.dto';
 
 @Injectable()
 export class UsersService {
-    private readonly users = [{
-      userId: 1,
-      username: 'john',
-      password: 'changeme',
-    },
-    {
-      userId: 2,
-      username: 'maria',
-      password: 'guess',
-    },
-  ];
+	constructor(@InjectModel(User.name) private userModel: Model<User>) {}
 
-    async findOne(username: string): Promise<User | undefined> {
-        return this.users.find(user => user.username === username);
-    }
+	async findUser({ email, password }: FindUserDTO) {
+		const targetUser = await this.userModel.findOne({ email: email }).exec();
+		
+		if(!targetUser) {
+			throw new NotFoundException('User not found');
+		} else {
+			return targetUser.toObject();
+		}
+	}
 }

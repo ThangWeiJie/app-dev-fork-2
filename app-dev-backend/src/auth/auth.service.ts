@@ -1,33 +1,20 @@
-import { Body, Injectable, UnauthorizedException } from '@nestjs/common';
+import { Body, Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { UsersService } from '../users/users.service';
-import { AuthPayLoadDTO } from './dto/auth.dto';
-
-const tempUsers = [
-    {
-        id: 1,
-        email: "cc@gmail.com",
-        password: "ccgg"
-    },
-    {
-        id: 2,
-        email: "rr@gmail.com",
-        password: "rrtt"
-    }
-]
+import { LoginUserDTO } from './dto/login.dto';
+import { JwtService } from '@nestjs/jwt';
 
 @Injectable()
 export class AuthService {
-    constructor(private usersService: UsersService) {}
+    constructor(private readonly usersService: UsersService, private readonly jwtService: JwtService) {}
 
-    validateUser(@Body() { email, password }: AuthPayLoadDTO) {
-        const findUser = tempUsers.find(user => user.email === email);
+    async login(loginUserDTO: LoginUserDTO) {
+        const targetUser = await this.usersService.findUser(loginUserDTO);
 
-        if(!findUser) {
-            return null;
-        }
-
-        if(password === findUser.password) {
-            
+        if(targetUser.password === loginUserDTO.password) {
+            const {password, ...user} = targetUser; 
+            return this.jwtService.sign(user);
+        } else {
+            throw new UnauthorizedException("Invalid credentials");
         }
     }
 }

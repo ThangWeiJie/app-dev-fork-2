@@ -4,16 +4,37 @@ import { useNavigate } from "react-router-dom";
 
 export function Login() {
 
-    const [text, setText] = useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
     const navigate = useNavigate();
 
-    function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        navigate("/about");
+
+        const body = { email, password };
+
+        const response = await fetch('http://localhost:3000/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+        })
+
+        if(!response.ok) {
+            navigate('/err');
+        } else {
+            const token = await response.text();
+            console.log(token);
+            localStorage.setItem('jwt', token);
+            navigate('/about');
+        }
     }
 
-    function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
-        setText(e.target.value);
+    function handleEmailChange(e: React.ChangeEvent<HTMLInputElement>) {
+        setEmail(e.target.value);
+    }
+
+    function handlePasswordChange(e: React.ChangeEvent<HTMLInputElement>) {
+        setPassword(e.target.value);
     }
 
     return(
@@ -21,8 +42,8 @@ export function Login() {
             <Paper sx={{ p: 4, width: 350 }}>
                 <Typography variant="h5" gutterBottom>Login</Typography>
                 <form onSubmit={handleSubmit} method="Post">
-                    <TextField name="email" label="Email" fullWidth={true} margin="normal" onChange={handleChange} />
-                    <TextField type="password" name="password" label="Password" fullWidth={true} margin="normal" onChange={handleChange} />
+                    <TextField name="email" label="Email" fullWidth={true} margin="normal" onChange={handleEmailChange} />
+                    <TextField type="password" name="password" label="Password" fullWidth={true} margin="normal" onChange={handlePasswordChange} />
                     <Button type="submit" variant="contained" fullWidth sx={{ mt: 2 }}>Login</Button>
                 </form>
             </Paper>

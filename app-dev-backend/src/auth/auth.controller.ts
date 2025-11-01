@@ -1,14 +1,14 @@
-import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
+import { Body, Controller, HttpCode, HttpException, HttpStatus, Post, UseGuards, ValidationPipe } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { AuthPayLoadDTO } from './dto/auth.dto';
+import { LoginUserDTO } from './dto/login.dto';
+import { AuthGuard } from '@nestjs/passport';
 
 @Controller('auth')
 export class AuthController {
     constructor(private authService: AuthService) {}
 
-    @HttpCode(HttpStatus.OK)
     @Post('login')
-    signIn(@Body() authPayLoad: AuthPayLoadDTO) {
-        
+    login(@Body(ValidationPipe) loginUserDTO: LoginUserDTO) {
+        return this.authService.login(loginUserDTO);
     }
 }

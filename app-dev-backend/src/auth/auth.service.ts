@@ -2,6 +2,7 @@ import { Body, Inject, Injectable, UnauthorizedException } from '@nestjs/common'
 import { UsersService } from '../users/users.service';
 import { LoginUserDTO } from './dto/login.dto';
 import { JwtService } from '@nestjs/jwt';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class AuthService {
@@ -9,8 +10,10 @@ export class AuthService {
 
     async login(loginUserDTO: LoginUserDTO) {
         const targetUser = await this.usersService.findUser(loginUserDTO);
+        
+        const isMatch = await bcrypt.compare(loginUserDTO.password, targetUser.password);
 
-        if(targetUser.password === loginUserDTO.password) {
+        if(isMatch) {
             const {password, ...user} = targetUser; 
             return this.jwtService.sign(user);
         } else {

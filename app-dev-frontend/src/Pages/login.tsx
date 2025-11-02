@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 export function Login() {
 
     const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
+    const [password, setPassword] = useState("");;
     const navigate = useNavigate();
 
     async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -23,7 +23,6 @@ export function Login() {
             navigate('/err');
         } else {
             const token = await response.text();
-            console.log(token);
             localStorage.setItem('jwt', token);
             navigate('/about');
         }
@@ -42,8 +41,8 @@ export function Login() {
             <Paper sx={{ p: 4, width: 350 }}>
                 <Typography variant="h5" gutterBottom>Login</Typography>
                 <form onSubmit={handleSubmit} method="Post">
-                    <TextField name="email" label="Email" fullWidth={true} margin="normal" onChange={handleEmailChange} />
-                    <TextField type="password" name="password" label="Password" fullWidth={true} margin="normal" onChange={handlePasswordChange} />
+                    <TextField name="email" label="Email" fullWidth={true} margin="normal" onChange={handleEmailChange} placeholder="ex@gmail.com" required/>
+                    <TextField type="password" name="password" label="Password" fullWidth={true} margin="normal" onChange={handlePasswordChange} required />
                     <Button type="submit" variant="contained" fullWidth sx={{ mt: 2 }}>Login</Button>
                 </form>
             </Paper>

@@ -1,0 +1,45 @@
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 15px 15px;
+    border: 1px solid #e5e7eb;
+}
+
+.header-element {
+    display: flex;
+    flex-direction: row;
+    gap: 3px;
+}
+
+.icon {
+    background-color: #1a67fe;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.title {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.title .title-one,.title-two {
+    margin: 0;
+    padding-left: 5px;
+}
+
+.title .username, .title-one {
+    font-size: larger;
+    font-weight: normal;
+}
+
+.title .username,.user-role {
+    margin: 0;
+    padding-left: 5px;
+    text-align: right;
+}
+
+
+ 

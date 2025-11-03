@@ -3,7 +3,6 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 export function Login() {
-
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");;
     const navigate = useNavigate();
@@ -22,7 +21,7 @@ export function Login() {
         if(!response.ok) {
             navigate('/err');
         } else {
-            const token = await response.text();
+            const {token, userObj} = await response.json();
             localStorage.setItem('jwt', token);
             navigate('/about');
         }

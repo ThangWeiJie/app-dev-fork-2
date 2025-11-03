@@ -15,7 +15,7 @@ export class AuthService {
 
         if(isMatch) {
             const {password, ...user} = targetUser; 
-            return this.jwtService.sign(user);
+            return { token: this.jwtService.sign(user), user: {name: user.name, role: user.role}}
         } else {
             throw new UnauthorizedException("Invalid credentials");
         }

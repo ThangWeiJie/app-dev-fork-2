@@ -1,0 +1,25 @@
+.sidebar-container {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #e5e7eb;
+    margin: 0;
+    align-items: center;
+}
+
+.sidebar-container button {
+    border: none;
+    background: none;
+    font-size: 1em;
+    width: 250px;
+    height: 50px;
+}
+
+.sidebar-container button:hover {
+    background-color: #eff6ff;
+    color: #155dfc;
+}
+
+/* .sidebar-container button {
+    background-color: #eff6ff;
+    color: #155dfc;
+} */

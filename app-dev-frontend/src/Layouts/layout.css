@@ -1,0 +1,19 @@
+.layout-container {
+    display: grid;
+    grid-template-areas: 
+        "header header"
+        "menu content";
+    grid-template-columns: 20% 80%;
+}
+
+.layout-container div.header {
+    grid-area: header;
+}
+
+.layout-container div.sidebar {
+    grid-area: menu;
+}
+
+.layout-container div.content {
+    grid-area: content;
+}

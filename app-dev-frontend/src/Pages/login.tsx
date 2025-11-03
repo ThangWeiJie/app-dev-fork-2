@@ -1,30 +1,40 @@
 import { Box, Button, TextField, Typography, Paper } from "@mui/material";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../Components/AuthContext";
 
 export function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");;
     const navigate = useNavigate();
+    const {login} = useAuth();
 
     async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
         const body = { email, password };
 
-        const response = await fetch('http://localhost:3000/auth/login', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body),
-        })
-
-        if(!response.ok) {
-            navigate('/err');
-        } else {
-            const {token, userObj} = await response.json();
-            localStorage.setItem('jwt', token);
-            navigate('/about');
+        try {
+            await login(body);
+            navigate('/main/about');
         }
+        catch(err) {
+            navigate('/err');
+        }
+
+        // const response = await fetch('http://localhost:3000/auth/login', {
+        //     method: 'POST',
+        //     headers: { 'Content-Type': 'application/json' },
+        //     body: JSON.stringify(body),
+        // })
+
+        // if(!response.ok) {
+        //     navigate('/err');
+        // } else {
+        //     const {token, userObj} = await response.json();
+        //     localStorage.setItem('jwt', token);
+        //     navigate('/about');
+        // }
     }
 
     function handleEmailChange(e: React.ChangeEvent<HTMLInputElement>) {

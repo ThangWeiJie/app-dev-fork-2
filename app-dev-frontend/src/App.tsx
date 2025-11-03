@@ -7,18 +7,21 @@ import { Error } from './Pages/error.tsx'
 import { MainLayout } from './Layouts/layout.tsx';
 import './App.css'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { AuthProvider } from './Components/AuthContext.tsx';
 
 function App() {
 	return(
+		<AuthProvider>
 		<BrowserRouter>
 			<Routes>
-				<Route element={<Login/>} path='/login'></Route>
-				<Route element={<MainLayout/>} path='/'>
+				<Route element={<Login/>} path='/'></Route>
+				<Route element={<Error/>} path='/err'></Route>
+				<Route element={<MainLayout/>} path='/main'>
 					<Route element={<About/>} path='about'></Route>
-					<Route element={<Error/>} path='err'></Route>
 				</Route>
 			</Routes>
 		</BrowserRouter>
+		</AuthProvider>
 	);
 }
 

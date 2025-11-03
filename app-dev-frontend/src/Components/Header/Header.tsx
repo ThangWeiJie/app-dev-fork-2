@@ -1,6 +1,8 @@
 import './Header.css';
+import { useAuth } from '../AuthContext';
 
 function Header() {
+    const { user } = useAuth();
     return(
         <>
             <div className="header-container">
@@ -15,8 +17,8 @@ function Header() {
                 </div>
                 <div className='header-element'>
                     <div className='title'>
-                        <h4 className='username'>Puan Siti Ahmad</h4>
-                        <p className='user-role'>Guru</p>
+                        <h4 className='username'>{user?.name}</h4>
+                        <p className='user-role'>{user?.role}</p>
                     </div>
                 </div>
             </div>
